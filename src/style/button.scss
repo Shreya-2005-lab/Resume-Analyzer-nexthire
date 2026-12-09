@@ -1,0 +1,57 @@
+// Shared base for every button
+.button,
+.generate-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: none;
+    outline: none;
+    padding-inline: 1.4rem;
+    padding-block: 0.7rem;
+    border-radius: 0.5rem;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease-in-out;
+
+    &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+    }
+
+    &:active {
+        transform: scale(0.96);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
+
+// Pink gradient CTA (used by "Generate My Interview Strategy")
+.generate-btn,
+.button.primary-button {
+    background: linear-gradient(135deg, #ff1f6b, #e1034d);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(255, 31, 107, 0.3);
+
+    &:hover:not(:disabled) {
+        box-shadow: 0 8px 26px rgba(255, 31, 107, 0.45);
+        filter: brightness(1.08);
+    }
+}
+
+.button.secondary-button {
+    background: transparent;
+    color: var(--text, #f4f5f7);
+    border: 1px solid var(--border, #232836);
+
+    &:hover:not(:disabled) {
+        border-color: var(--accent, #ff1f6b);
+        color: var(--accent, #ff1f6b);
+    }
+}
